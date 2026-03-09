@@ -1,0 +1,23 @@
+site_name: "tesrt111 Service Documentation"
+site_description: "Technical documentation for the tesrt111 service"
+docs_dir: docs
+theme:
+  name: material
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+  font: { text: Inter, code: JetBrains Mono }
+  features: [navigation.tabs, navigation.top, search.highlight, content.code.copy]
+  logo:    assets/logo-icon.svg
+  favicon: assets/favicon.ico
+extra_css: [stylesheets/unisys.css]
+plugins: [search, techdocs-core]
+markdown_extensions: [admonition, pymdownx.details, pymdownx.superfences, attr_list, tables]
+nav:
+  - Overview:      index.md
+  - API Reference: api.md
+  - Architecture:  architecture.md
+  - Build & CI:    build-ci.md
+  - Runbook:       runbook.md

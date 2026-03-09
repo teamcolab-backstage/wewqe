@@ -1,0 +1,31 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: tesrt111
+  title: "tesrt111"
+  description: 123
+  tags:
+    - java
+    - spring-boot
+    - rest-api
+    - backend
+  annotations:
+    github.com/project-slug: testdemorepo/tesrt111
+    backstage.io/techdocs-ref: dir:.
+    backstage.io/ci-cd: https://github.com/testdemorepo/tesrt111/actions
+    backstage.io/kubernetes-id: tesrt111
+    backstage.io/kubernetes-namespace: development
+    prometheus.io/alert: company-prod-alerts
+
+spec:
+  type: service
+  lifecycle: experimental
+  owner: group:default/team-transformation
+  system: system:default/examples
+
+  providesApis:
+    - tesrt111-api
+
+  consumesApis: []
+
+  dependsOn: []

@@ -1,0 +1,21 @@
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: tesrt111-api
+  title: "tesrt111 API"
+  description: "OpenAPI specification for the tesrt111 service"
+  tags:
+    - rest
+    - openapi
+    - java
+    - spring-boot
+  annotations:
+    github.com/project-slug: testdemorepo/tesrt111
+    backstage.io/techdocs-ref: dir:.
+spec:
+  type: openapi
+  lifecycle: experimental
+  owner: group:default/team-transformation
+  system: system:default/examples
+  definition:
+    $text: ./openapi.yaml

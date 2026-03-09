@@ -1,0 +1,30 @@
+# ── PROD profile — hardened configuration for production ───────────────────────
+spring:
+  datasource:
+    url: ${DB_URL}             # Injected via K8s secret / Vault
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+  jpa:
+    hibernate:
+      ddl-auto: none           # NEVER auto-create in prod — use Flyway
+    show-sql: false
+
+logging:
+  level:
+    root: WARN
+    com.company.tesrt111: INFO
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus   # Minimal exposure in prod
+  endpoint:
+    health:
+      show-details: never      # Don't leak internals in prod health check
